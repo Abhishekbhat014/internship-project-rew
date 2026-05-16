@@ -11,7 +11,7 @@ const PostProperty = () => {
 
       <form action="#" className="space-y-8" method="POST">
         {/* BEGIN: BasicInformationSection */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
+        <div className="bg-white rounded-md border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 mb-1">Basic Information</h2>
           <p className="text-gray-500 text-sm mb-6">Provide essential details about your property</p>
           
@@ -55,7 +55,7 @@ const PostProperty = () => {
         {/* END: BasicInformationSection */}
 
         {/* BEGIN: PropertyDetailsSection */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
+        <div className="bg-white rounded-md border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 mb-1">Property Details</h2>
           <p className="text-gray-500 text-sm mb-6">Specify the features of your property</p>
           
@@ -100,7 +100,7 @@ const PostProperty = () => {
         {/* END: PropertyDetailsSection */}
 
         {/* BEGIN: LocationSection */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
+        <div className="bg-white rounded-md border border-gray-200 p-6 md:p-8 form-section-card shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 mb-1">Location</h2>
           <p className="text-gray-500 text-sm mb-6">Where is your property located?</p>
           
