@@ -4,7 +4,7 @@ import Home from "./components/HomePage/Home";
 import Properties from "./pages/Properties";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import PostProperty from "./pages/PostProperty";
+import PostProperty from "./pages/SellProperty";
 import PropertyDetails from "./pages/PropertyDetails";
 import "./App.css";
 import { useEffect } from "react";
@@ -30,7 +30,7 @@ function App() {
           <Route path="properties" element={<Properties />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="post-property" element={<PostProperty />} />
+          <Route path="sell-property" element={<PostProperty />} />
           <Route path="property/:id" element={<PropertyDetails />} />
         </Route>
       </Routes>

@@ -1,16 +1,81 @@
-import HeroSearchBox from "@/components/HomePage/HeroSearchBox";
-import LocationDropdown from "../LocationDropDown";
-import PropertyCard from "../PropertyCard";
-
+import PropertyCard from "./PropertyCard";
 import { useState } from "react";
 import HeroText from "@/components/HomePage/HeroText";
-import SearchButton from "./SearchButton";
 import ActionButton from "./ActionButton";
-import { CalendarRangeIcon, HouseIcon } from "lucide-react";
+import { CalendarRangeIcon, HouseIcon, Home as HomeIcon, TrendingUp, Award, Users, Building, MapPin, Star, Briefcase } from "lucide-react";
+import RichSearchBox from "./RichSearchBox";
+import Stats from "../Stats";
+
+const timelineData = [
+  {
+    id: 1,
+    title: "Properties Sold",
+    date: "2024",
+    content: "Over 500 properties sold across premium locations in Maharashtra.",
+    category: "sales",
+    icon: HomeIcon,
+    relatedIds: [2, 4],
+    status: "completed",
+    energy: 85,
+  },
+  {
+    id: 2,
+    title: "Client Satisfaction",
+    date: "2024",
+    content: "98% of our clients rate us 5 stars for our exceptional service.",
+    category: "reviews",
+    icon: Star,
+    relatedIds: [1, 3],
+    status: "completed",
+    energy: 98,
+  },
+  {
+    id: 3,
+    title: "Years Experience",
+    date: "2004-2024",
+    content: "Two decades of trusted real estate consulting and property expertise.",
+    category: "experience",
+    icon: Award,
+    relatedIds: [2, 5],
+    status: "completed",
+    energy: 100,
+  },
+  {
+    id: 4,
+    title: "Happy Families",
+    date: "2024",
+    content: "1200+ families found their dream homes through our services.",
+    category: "clients",
+    icon: Users,
+    relatedIds: [1, 6],
+    status: "completed",
+    energy: 92,
+  },
+  {
+    id: 5,
+    title: "Premium Listings",
+    date: "2024",
+    content: "Exclusive access to 300+ premium and luxury property listings.",
+    category: "listings",
+    icon: Building,
+    relatedIds: [3, 6],
+    status: "in-progress",
+    energy: 75,
+  },
+  {
+    id: 6,
+    title: "City Coverage",
+    date: "2024",
+    content: "Operating across 15+ major cities in India with local expertise.",
+    category: "expansion",
+    icon: MapPin,
+    relatedIds: [4, 5],
+    status: "in-progress",
+    energy: 68,
+  },
+];
 
 const Home = () => {
-  // State to manage active tab (Buy, Rent, Sell)
-  const [activeTab, setActiveTab] = useState("Buy");
 
   return (
     <>
@@ -19,45 +84,20 @@ const Home = () => {
         <div>
           <HeroText />
         </div>
-        {/* Rich Serach Box */}
-        <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-6 w-full max-w-4xl border border-gray-100">
-          {/* Tabs */}
-          <div className="flex justify-center gap-2 mb-6 border-b border-gray-100 pb-4">
-            {["Buy", "Rent", "Sell"].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-2 rounded-lg font-medium text-sm transition-colors 
-      ${
-        activeTab === tab
-          ? "bg-brand-blue text-white"
-          : "text-gray-500 hover:bg-brand-blue hover:text-white"
-      }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
 
-          {/* Inputs */}
-          <div className="flex flex-col md:flex-row gap-4">
-            {/* Search Input */}
-            <HeroSearchBox />
-            {/* Location Dropdown */}
-            <LocationDropdown />
-            {/* Search Button */}
-            <SearchButton />
-          </div>
-        </div>
+        {/* Rich Serach Box */}
+        <RichSearchBox />
 
         {/* Action Buttons */}
-        <div className="flex gap-4 mt-8">
+        <div className="flex gap-4 mt-6">
           <ActionButton
             buttonText="Schedule a Visit"
+            buttonPath="/schedule-visit"
             buttonIcon={<CalendarRangeIcon className="w-4 h-4" />}
           />
           <ActionButton
-            buttonText="List your Property"
+            buttonText="Sell your Property"
+            buttonPath="/sell-property"
             buttonIcon={<HouseIcon className="w-4 h-4" />}
           />
         </div>
@@ -65,93 +105,8 @@ const Home = () => {
       {/* END: Hero Section */}
 
       {/* BEGIN: Stats Section */}
-      <section className="py-12 border-t border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {/* Stat 1 */}
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-4 text-brand-blue">
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                ></path>
-              </svg>
-            </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-1">500+</h3>
-            <p className="text-sm text-gray-500 font-medium">Properties Sold</p>
-          </div>
-          {/* Stat 2 */}
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mb-4 text-green-500">
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                ></path>
-              </svg>
-            </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-1">98%</h3>
-            <p className="text-sm text-gray-500 font-medium">
-              Client Satisfaction
-            </p>
-          </div>
-          {/* Stat 3 */}
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-4 text-brand-blue">
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                ></path>
-              </svg>
-            </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-1">20+</h3>
-            <p className="text-sm text-gray-500 font-medium">
-              Years Experience
-            </p>
-          </div>
-          {/* Stat 4 */}
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-orange-50 flex items-center justify-center mb-4 text-orange-500">
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                ></path>
-              </svg>
-            </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-1">1200+</h3>
-            <p className="text-sm text-gray-500 font-medium">Happy Families</p>
-          </div>
-        </div>
+      <section>
+        <Stats timelineData={timelineData} />
       </section>
       {/* END: Stats Section */}
 
